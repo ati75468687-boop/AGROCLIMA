@@ -12,7 +12,11 @@ modo_sistema = os.environ.get("MODO_SISTEMA", "PRODUCCION")
 
 @servidor_web.route('/', methods=['GET'])
 def ruta_principal():
-    return jsonify({"servicio": nombre_empresa, "modo": modo_sistema}), 200
+    return jsonify({
+        "empresa": nombre_empresa,
+        "estado": "Servicio Operativo",
+        "modo": modo_sistema
+    }), 200
 
 @servidor_web.route('/telemetria', methods=['GET'])
 def consultar_telemetria():
